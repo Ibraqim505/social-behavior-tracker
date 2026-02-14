@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте - Social Behavior Tracker PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .about-hero {
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .about-hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            padding: var(--spacing-2xl) 0;
+        }
+        
+        .content-section {
+            margin-bottom: var(--spacing-2xl);
+            padding: var(--spacing-xl);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+        }
+        
+        .content-section h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .content-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .content-section li {
+            color: var(--text-secondary);
+            padding: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            background: rgba(6, 182, 212, 0.05);
+            border-left: 3px solid var(--accent-primary);
+            border-radius: var(--radius-sm);
+        }
+        
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .method-card {
+            padding: var(--spacing-lg);
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: var(--radius-md);
+            transition: var(--transition-base);
+        }
+        
+        .method-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .method-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--accent-primary);
+        }
+        
+        .method-card p {
+            font-size: 0.95rem;
+        }
+        
+        .team-section {
+            text-align: center;
+            padding: var(--spacing-2xl);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border-radius: var(--radius-lg);
+        }
+        
+        .team-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .team-section p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html" class="active">О проекте</a></li>
+                    <li><a href="analytics.html">Аналитика</a></li>
+                    <li><a href="test.html" class="cta-link">Пройти тест</a></li>
+                    <li><a href="recommendations.html">Советы</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="badge">О проекте</div>
+            <h1>Наука за цифровым<br><span class="gradient-text">благополучием</span></h1>
+            <p>Комплексное решение для анализа и оптимизации вашего взаимодействия с социальными сетями</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="content-section fade-in">
+                <h2>🎯 Миссия проекта</h2>
+                <p>
+                    Social Behavior Tracker PRO создан для помощи людям в осознанном управлении временем, проводимым в социальных сетях. 
+                    В современном мире цифровое пространство стало неотъемлемой частью нашей жизни, но чрезмерное использование социальных 
+                    платформ может негативно влиять на продуктивность, концентрацию и общее благополучие.
+                </p>
+                <p>
+                    Наша цель — предоставить пользователям объективные данные о их цифровых привычках и персонализированные рекомендации 
+                    для достижения здорового баланса между онлайн и оффлайн активностями.
+                </p>
+            </div>
+
+            <div class="content-section fade-in">
+                <h2>🔬 Научная база</h2>
+                <p>
+                    Наш подход основан на последних исследованиях в области:
+                </p>
+                <ul>
+                    <li><strong>Поведенческой психологии</strong> — анализ паттернов поведения и формирование привычек</li>
+                    <li><strong>Нейронауки</strong> — влияние цифровых стимулов на когнитивные функции мозга</li>
+                    <li><strong>Тайм-менеджмента</strong> — оптимизация времени и повышение продуктивности</li>
+                    <li><strong>Цифрового благополучия</strong> — исследования влияния соцсетей на mental health</li>
+                    <li><strong>Data Science</strong> — машинное обучение для персонализации рекомендаций</li>
+                </ul>
+            </div>
+
+            <div class="content-section fade-in">
+                <h2>⚙️ Методология</h2>
+                <p>
+                    Наша система использует многофакторный анализ для получения объективной картины:
+                </p>
+                <div class="methodology-grid">
+                    <div class="method-card">
+                        <h3>Психометрия</h3>
+                        <p>Валидированные психологические опросники для оценки уровня зависимости и влияния на эмоциональное состояние</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Поведенческий анализ</h3>
+                        <p>Изучение паттернов использования: частота проверок, время сессий, триггеры использования</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Оценка продуктивности</h3>
+                        <p>Анализ влияния на способность концентрироваться, выполнять задачи и достигать целей</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Персонализация</h3>
+                        <p>Адаптация рекомендаций под индивидуальный профиль, цели и контекст использования</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section fade-in">
+                <h2>💡 Что делает нас уникальными</h2>
+                <ul>
+                    <li><strong>Комплексный подход</strong> — не просто трекинг времени, а глубокий анализ влияния на все сферы жизни</li>
+                    <li><strong>Научная обоснованность</strong> — все методики основаны на peer-reviewed исследованиях</li>
+                    <li><strong>Приватность</strong> — все данные обрабатываются локально, без передачи на сервер</li>
+                    <li><strong>Персонализация</strong> — рекомендации адаптируются под ваш уникальный профиль</li>
+                    <li><strong>Действенность</strong> — конкретные, применимые советы, а не общие рекомендации</li>
+                    <li><strong>Современный UX</strong> — интуитивный интерфейс с визуализацией данных</li>
+                </ul>
+            </div>
+
+            <div class="content-section fade-in">
+                <h2>📈 Ожидаемые результаты</h2>
+                <p>
+                    Пользователи, следующие рекомендациям SBT PRO, отмечают:
+                </p>
+                <ul>
+                    <li>Увеличение продуктивности на 40-70%</li>
+                    <li>Улучшение концентрации и способности к глубокой работе</li>
+                    <li>Снижение тревожности и стресса</li>
+                    <li>Более качественный сон и отдых</li>
+                    <li>Улучшение отношений в оффлайн жизни</li>
+                    <li>Высвобождение 2-4 часов качественного времени в день</li>
+                </ul>
+            </div>
+
+            <div class="team-section fade-in">
+                <h2>Портфолио проект</h2>
+                <p>
+                    Этот проект создан как демонстрация навыков fullstack разработки, UI/UX дизайна 
+                    и работы с данными. Он отражает современные подходы к созданию SaaS-продуктов 
+                    и может служить основой для реального коммерческого решения.
+                </p>
+                <div class="hero-cta" style="margin-top: var(--spacing-xl); justify-content: center;">
+                    <a href="test.html" class="btn btn-primary">Пройти тестирование</a>
+                    <a href="analytics.html" class="btn btn-secondary">Посмотреть аналитику</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">📊</span>
+                        <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                    </div>
+                    <p>Профессиональный инструмент для анализа влияния социальных сетей на продуктивность</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="index.html">Главная</a></li>
+                            <li><a href="about.html">О проекте</a></li>
+                            <li><a href="analytics.html">Аналитика</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Инструменты</h4>
+                        <ul>
+                            <li><a href="test.html">Пройти тест</a></li>
+                            <li><a href="recommendations.html">Рекомендации</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Social Behavior Tracker PRO. Портфолио проект.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

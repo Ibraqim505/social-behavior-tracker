@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рекомендации - Social Behavior Tracker PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .recommendations-hero {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+        
+        .recommendations-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .recommendations-content {
+            padding: var(--spacing-2xl) 0;
+        }
+        
+        .category {
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .category-header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .category-header h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .category-header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .tip-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transition: var(--transition-base);
+        }
+        
+        .tip-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+        
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .tip-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .tip-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .tip-action {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: var(--radius-sm);
+            padding: var(--spacing-sm);
+            color: var(--accent-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .tools-section {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            margin: var(--spacing-2xl) 0;
+        }
+        
+        .tools-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .tool-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .tool-card h4 {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--accent-primary);
+        }
+        
+        .tool-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="analytics.html">Аналитика</a></li>
+                    <li><a href="test.html" class="cta-link">Пройти тест</a></li>
+                    <li><a href="recommendations.html" class="active">Советы</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="recommendations-hero">
+        <div class="container">
+            <div class="badge">Практические советы</div>
+            <h1>Рекомендации для<br><span class="gradient-text">цифрового благополучия</span></h1>
+            <p style="color: var(--text-secondary); font-size: 1.125rem; max-width: 700px; margin: 0 auto;">
+                Научно обоснованные стратегии для контроля использования соцсетей
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="recommendations-content">
+        <div class="container">
+            <!-- Category 1: Time Management -->
+            <div class="category fade-in">
+                <div class="category-header">
+                    <h2>⏰ Управление временем</h2>
+                    <p>Стратегии для эффективного контроля экранного времени</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">📱</div>
+                        <h3>Установите лимиты</h3>
+                        <p>Используйте встроенные инструменты iOS Screen Time или Android Digital Wellbeing для установки ежедневных лимитов на каждое приложение.</p>
+                        <div class="tip-action">⚡ Действие: Ограничьте соцсети до 30 минут в день</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🔔</div>
+                        <h3>Отключите уведомления</h3>
+                        <p>Уведомления — главный источник отвлечений. Отключите все несущественные уведомления от социальных сетей.</p>
+                        <div class="tip-action">⚡ Действие: Оставьте только критичные уведомления</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🗓️</div>
+                        <h3>Запланируйте время</h3>
+                        <p>Выделите конкретные слоты времени для соцсетей (например, 20 минут в обед и 20 минут вечером).</p>
+                        <div class="tip-action">⚡ Действие: Создайте расписание в календаре</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">⏸️</div>
+                        <h3>Техника Pomodoro</h3>
+                        <p>Работайте 25-минутными интервалами без отвлечений, с 5-минутными перерывами. В перерывах избегайте соцсетей.</p>
+                        <div class="tip-action">⚡ Действие: Скачайте таймер Pomodoro</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: Digital Hygiene -->
+            <div class="category fade-in">
+                <div class="category-header">
+                    <h2>🧹 Цифровая гигиена</h2>
+                    <p>Практики для здорового взаимодействия с технологиями</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🌅</div>
+                        <h3>Утренний ритуал</h3>
+                        <p>Первый час после пробуждения не проверяйте соцсети. Начните день с медитации, зарядки или завтрака.</p>
+                        <div class="tip-action">⚡ Действие: Телефон в другой комнате на ночь</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🌙</div>
+                        <h3>Вечерний детокс</h3>
+                        <p>Прекращайте использование всех экранов за 2 часа до сна для улучшения качества сна.</p>
+                        <div class="tip-action">⚡ Действие: Установите напоминание в 21:00</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🍽️</div>
+                        <h3>Безэкранные зоны</h3>
+                        <p>Определите места, где телефон запрещен: за столом, в спальне, в ванной комнате.</p>
+                        <div class="tip-action">⚡ Действие: Создайте станцию зарядки вне спальни</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">👥</div>
+                        <h3>Живое общение</h3>
+                        <p>При встречах с друзьями и семьей убирайте телефоны. Будьте полностью присутствующими.</p>
+                        <div class="tip-action">⚡ Действие: Игра "первый проверивший платит"</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3: Productivity Hacks -->
+            <div class="category fade-in">
+                <div class="category-header">
+                    <h2>🎯 Лайфхаки продуктивности</h2>
+                    <p>Методы для максимизации концентрации и эффективности</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">📵</div>
+                        <h3>Режим фокуса</h3>
+                        <p>Используйте режим "Не беспокоить" или авиарежим во время важной работы.</p>
+                        <div class="tip-action">⚡ Действие: Настройте автоматический режим фокуса</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🗂️</div>
+                        <h3>Удалите приложения</h3>
+                        <p>Удалите приложения соцсетей с телефона. Пользуйтесь только через браузер на компьютере.</p>
+                        <div class="tip-action">⚡ Действие: Удалить сейчас, установить позже если нужно</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🎨</div>
+                        <h3>Серый экран</h3>
+                        <p>Включите режим оттенков серого на телефоне — это снижает привлекательность экрана.</p>
+                        <div class="tip-action">⚡ Действие: Настроить в Универсальном доступе</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🔄</div>
+                        <h3>Замените привычку</h3>
+                        <p>Когда хочется проверить соцсети, сделайте 10 приседаний, выпейте воды или прочитайте страницу книги.</p>
+                        <div class="tip-action">⚡ Действие: Создайте список альтернативных действий</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">📊</div>
+                        <h3>Отслеживайте прогресс</h3>
+                        <p>Ведите журнал экранного времени. Записывайте еженедельную статистику для мотивации.</p>
+                        <div class="tip-action">⚡ Действие: Проверяйте статистику каждое воскресенье</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🤝</div>
+                        <h3>Найдите партнера</h3>
+                        <p>Accountability partner — человек с похожими целями, с которым можно делиться прогрессом.</p>
+                        <div class="tip-action">⚡ Действие: Предложите другу вместе снизить использование</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Section -->
+            <div class="tools-section fade-in">
+                <h2>🛠️ Полезные инструменты</h2>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4>Forest</h4>
+                        <p>Приложение, которое выращивает виртуальное дерево, пока вы не используете телефон</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>Freedom</h4>
+                        <p>Блокировщик отвлекающих сайтов и приложений на всех устройствах</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>RescueTime</h4>
+                        <p>Автоматическое отслеживание времени и детальная аналитика продуктивности</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>Moment</h4>
+                        <p>Трекер экранного времени с коучингом для формирования здоровых привычек</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>Cold Turkey</h4>
+                        <p>Мощный блокировщик с возможностью полной блокировки компьютера</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>One Sec</h4>
+                        <p>Добавляет паузу перед открытием соцсетей для осознанного выбора</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <div class="cta-content">
+                    <h2>Готовы начать изменения?</h2>
+                    <p>Пройдите тест, чтобы получить персонализированные рекомендации</p>
+                    <a href="test.html" class="btn btn-primary btn-large">
+                        Пройти диагностику
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">📊</span>
+                        <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                    </div>
+                    <p>Профессиональный инструмент для анализа влияния социальных сетей на продуктивность</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="index.html">Главная</a></li>
+                            <li><a href="about.html">О проекте</a></li>
+                            <li><a href="analytics.html">Аналитика</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Инструменты</h4>
+                        <ul>
+                            <li><a href="test.html">Пройти тест</a></li>
+                            <li><a href="recommendations.html">Рекомендации</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Social Behavior Tracker PRO. Портфолио проект.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование - Social Behavior Tracker PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .test-container {
+            padding: 120px 0 80px;
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .test-header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        /* Indicators */
+        .indicators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .indicator {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+        }
+        
+        .indicator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .indicator-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .indicator-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .indicator-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .indicator-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.5s ease-out;
+            border-radius: var(--radius-full);
+            position: relative;
+        }
+        
+        .indicator-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Quiz */
+        .quiz-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .question-number {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+        
+        .question-progress {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.4;
+        }
+        
+        .options {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            transition: var(--transition-base);
+            position: relative;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        
+        .option-text {
+            font-size: 1.125rem;
+        }
+        
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+        }
+        
+        /* Results */
+        .results-section {
+            display: none;
+        }
+        
+        .results-section.active {
+            display: block;
+        }
+        
+        .result-summary {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid var(--accent-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .result-level {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .result-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto var(--spacing-xl);
+        }
+        
+        .result-chart {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .result-chart h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .chart-wrapper-result {
+            position: relative;
+            height: 300px;
+        }
+        
+        .recommendations-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+        
+        .recommendation-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+        }
+        
+        .recommendation-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--accent-primary);
+        }
+        
+        .recommendation-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="analytics.html">Аналитика</a></li>
+                    <li><a href="test.html" class="active cta-link">Пройти тест</a></li>
+                    <li><a href="recommendations.html">Советы</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="test-container">
+        <div class="container">
+            <!-- Header -->
+            <div class="test-header">
+                <div class="badge">Диагностика</div>
+                <h1>Анализ цифрового<br><span class="gradient-text">поведения</span></h1>
+                <p style="color: var(--text-secondary); font-size: 1.125rem; max-width: 600px; margin: var(--spacing-md) auto 0;">
+                    Ответьте на 12 вопросов для получения персонального анализа
+                </p>
+            </div>
+
+            <!-- Indicators -->
+            <div class="indicators">
+                <div class="indicator">
+                    <div class="indicator-header">
+                        <span class="indicator-title">Зависимость</span>
+                        <span class="indicator-value" id="dependencyValue">0%</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="dependencyBar" style="background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);"></div>
+                    </div>
+                </div>
+                
+                <div class="indicator">
+                    <div class="indicator-header">
+                        <span class="indicator-title">Продуктивность</span>
+                        <span class="indicator-value" id="productivityValue">100%</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="productivityBar" style="background: linear-gradient(90deg, #06b6d4, #8b5cf6);"></div>
+                    </div>
+                </div>
+                
+                <div class="indicator">
+                    <div class="indicator-header">
+                        <span class="indicator-title">Концентрация</span>
+                        <span class="indicator-value" id="concentrationValue">100%</span>
+                    </div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill" id="concentrationBar" style="background: linear-gradient(90deg, #8b5cf6, #ec4899);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div id="quizSection" class="quiz-section">
+                <div class="quiz-card">
+                    <div class="question-header">
+                        <span class="question-number" id="questionNumber">ВОПРОС 1</span>
+                        <span class="question-progress" id="questionProgress">1 из 12</span>
+                    </div>
+                    
+                    <h2 class="question-text" id="questionText"></h2>
+                    
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+                
+                <div class="quiz-nav">
+                    <button id="prevBtn" class="btn btn-secondary" style="visibility: hidden;">← Назад</button>
+                    <button id="nextBtn" class="btn btn-primary" disabled>Далее →</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section">
+                <div class="result-summary fade-in">
+                    <h2 class="result-level" id="resultLevel"></h2>
+                    <p class="result-description" id="resultDescription"></p>
+                    <div class="hero-cta" style="justify-content: center;">
+                        <a href="recommendations.html" class="btn btn-primary">Посмотреть рекомендации</a>
+                        <button onclick="location.reload()" class="btn btn-secondary">Пройти заново</button>
+                    </div>
+                </div>
+
+                <div class="result-chart">
+                    <h3>Ваш профиль</h3>
+                    <div class="chart-wrapper-result">
+                        <canvas id="resultChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recommendations-grid" id="recommendationsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">📊</span>
+                        <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                    </div>
+                    <p>Профессиональный инструмент для анализа влияния социальных сетей на продуктивность</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="index.html">Главная</a></li>
+                            <li><a href="about.html">О проекте</a></li>
+                            <li><a href="analytics.html">Аналитика</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Инструменты</h4>
+                        <ul>
+                            <li><a href="test.html">Пройти тест</a></li>
+                            <li><a href="recommendations.html">Рекомендации</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Social Behavior Tracker PRO. Портфолио проект.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="test-logic.js"></script>
+</body>
+</html>

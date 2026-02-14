@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика - Social Behavior Tracker PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .analytics-hero {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+        
+        .analytics-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .charts-container {
+            padding: var(--spacing-2xl) 0;
+        }
+        
+        .chart-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .chart-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .chart-card p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .metric-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: var(--transition-base);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+        
+        .metric-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: var(--spacing-sm) 0;
+        }
+        
+        .metric-label {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .metric-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .insight-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .insight-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--accent-primary);
+        }
+        
+        .insight-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .insight-card li {
+            color: var(--text-secondary);
+            padding: var(--spacing-sm) 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .insight-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="analytics.html" class="active">Аналитика</a></li>
+                    <li><a href="test.html" class="cta-link">Пройти тест</a></li>
+                    <li><a href="recommendations.html">Советы</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="analytics-hero">
+        <div class="container">
+            <div class="badge">Визуализация данных</div>
+            <h1>Аналитика и<br><span class="gradient-text">статистика</span></h1>
+            <p style="color: var(--text-secondary); font-size: 1.125rem; max-width: 700px; margin: 0 auto;">
+                Данные на основе исследований влияния социальных сетей на продуктивность
+            </p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="charts-container">
+        <div class="container">
+            <div class="stats-grid fade-in">
+                <div class="metric-card">
+                    <div class="metric-label">Среднее время в соцсетях</div>
+                    <div class="metric-value">2.5ч</div>
+                    <div class="metric-description">в день на пользователя</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-label">Потеря продуктивности</div>
+                    <div class="metric-value">35%</div>
+                    <div class="metric-description">из-за отвлечений</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-label">Проверок телефона</div>
+                    <div class="metric-value">96</div>
+                    <div class="metric-description">раз в день в среднем</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-label">Время на возврат к задаче</div>
+                    <div class="metric-value">23мин</div>
+                    <div class="metric-description">после отвлечения</div>
+                </div>
+            </div>
+
+            <!-- Chart 1: Usage by Platform -->
+            <div class="chart-card fade-in">
+                <h3>📱 Распределение времени по платформам</h3>
+                <p>Среднее время использования различных социальных сетей (минут в день)</p>
+                <div class="chart-wrapper">
+                    <canvas id="platformChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Productivity Impact -->
+            <div class="chart-card fade-in">
+                <h3>📊 Влияние на продуктивность</h3>
+                <p>Сравнение продуктивности при разных уровнях использования соцсетей</p>
+                <div class="chart-wrapper">
+                    <canvas id="productivityChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: Time Distribution -->
+            <div class="chart-card fade-in">
+                <h3>⏰ Распределение активности в течение дня</h3>
+                <p>Пиковые часы использования социальных сетей</p>
+                <div class="chart-wrapper">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 4: Dependency Levels -->
+            <div class="chart-card fade-in">
+                <h3>🎯 Уровни зависимости среди пользователей</h3>
+                <p>Распределение пользователей по уровням зависимости от соцсетей</p>
+                <div class="chart-wrapper">
+                    <canvas id="dependencyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="insight-card fade-in">
+                <h4>💡 Ключевые выводы исследований</h4>
+                <ul>
+                    <li>Пользователи, ограничивающие время в соцсетях до 30 минут в день, показывают на 68% выше уровень продуктивности</li>
+                    <li>Проверка уведомлений каждые 6-7 минут снижает способность к концентрации на 40%</li>
+                    <li>Наибольшее влияние на сон оказывает использование соцсетей за 2 часа до сна</li>
+                    <li>Молодые специалисты (18-30 лет) наиболее подвержены цифровой зависимости</li>
+                    <li>Осознанное использование с установленными лимитами повышает эффективность на 52%</li>
+                </ul>
+            </div>
+
+            <div class="cta-section" style="margin-top: var(--spacing-2xl);">
+                <div class="cta-content">
+                    <h2>Узнайте свой личный профиль</h2>
+                    <p>Пройдите тест и получите индивидуальный анализ</p>
+                    <a href="test.html" class="btn btn-primary btn-large">
+                        Начать тестирование
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">📊</span>
+                        <span class="logo-text">SBT<span class="pro">PRO</span></span>
+                    </div>
+                    <p>Профессиональный инструмент для анализа влияния социальных сетей на продуктивность</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Навигация</h4>
+                        <ul>
+                            <li><a href="index.html">Главная</a></li>
+                            <li><a href="about.html">О проекте</a></li>
+                            <li><a href="analytics.html">Аналитика</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Инструменты</h4>
+                        <ul>
+                            <li><a href="test.html">Пройти тест</a></li>
+                            <li><a href="recommendations.html">Рекомендации</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Social Behavior Tracker PRO. Портфолио проект.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Chart.js configuration
+        Chart.defaults.color = '#9ca3af';
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+        Chart.defaults.font.family = "'DM Sans', sans-serif";
+
+        // Gradient helper
+        function createGradient(ctx, color1, color2) {
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, color1);
+            gradient.addColorStop(1, color2);
+            return gradient;
+        }
+
+        // Platform Usage Chart
+        const platformCtx = document.getElementById('platformChart').getContext('2d');
+        new Chart(platformCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Instagram', 'TikTok', 'Facebook', 'Twitter/X', 'YouTube', 'LinkedIn'],
+                datasets: [{
+                    label: 'Минут в день',
+                    data: [53, 45, 38, 31, 40, 22],
+                    backgroundColor: createGradient(platformCtx, 'rgba(6, 182, 212, 0.8)', 'rgba(139, 92, 246, 0.8)'),
+                    borderColor: '#06b6d4',
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Productivity Impact Chart
+        const productivityCtx = document.getElementById('productivityChart').getContext('2d');
+        new Chart(productivityCtx, {
+            type: 'line',
+            data: {
+                labels: ['< 30 мин', '30-60 мин', '1-2 часа', '2-3 часа', '3-4 часа', '> 4 часов'],
+                datasets: [{
+                    label: 'Продуктивность (%)',
+                    data: [92, 78, 65, 48, 35, 22],
+                    borderColor: '#06b6d4',
+                    backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3
+                }, {
+                    label: 'Концентрация (%)',
+                    data: [88, 72, 58, 42, 30, 18],
+                    borderColor: '#ec4899',
+                    backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Time Distribution Chart
+        const timeCtx = document.getElementById('timeChart').getContext('2d');
+        new Chart(timeCtx, {
+            type: 'line',
+            data: {
+                labels: ['6:00', '9:00', '12:00', '15:00', '18:00', '21:00', '00:00', '3:00'],
+                datasets: [{
+                    label: 'Активность',
+                    data: [12, 45, 38, 52, 68, 85, 42, 15],
+                    borderColor: '#8b5cf6',
+                    backgroundColor: createGradient(timeCtx, 'rgba(139, 92, 246, 0.3)', 'rgba(139, 92, 246, 0)'),
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Dependency Levels Chart
+        const dependencyCtx = document.getElementById('dependencyChart').getContext('2d');
+        new Chart(dependencyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Низкая', 'Умеренная', 'Высокая', 'Критическая'],
+                datasets: [{
+                    data: [22, 38, 28, 12],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(220, 38, 38, 0.8)'
+                    ],
+                    borderColor: [
+                        '#10b981',
+                        '#f59e0b',
+                        '#ef4444',
+                        '#dc2626'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20 }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
